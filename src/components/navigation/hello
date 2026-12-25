@@ -1,0 +1,101 @@
+
+import React, { useRef } from 'react'
+import gsap from 'gsap'
+
+const FullScreenNav = () => {
+
+    const lineTransition = useRef(null)
+    const animationRef = useRef(null)
+
+    const onMouseEnter = () => {
+
+        animationRef.current?.kill()
+
+        animationRef.current = gsap.to(lineTransition.current, {
+            x: '-50%',
+            duration: 4,
+            ease: 'none',
+            repeat: -1
+        })
+
+    }
+
+    const onMouseLeave = () => {
+
+        animationRef.current?.pause()
+
+
+    }
+
+    return (
+        <div className="h-screen py-20 w-full absolute">
+
+            <div
+                onMouseEnter={onMouseEnter}
+                onMouseLeave={onMouseLeave}
+                className="relative overflow-hidden border-y"
+            >
+
+                <h1 className="text-center leading-[0.8] font-[font3] text-[6vw] uppercase">
+                    Projects
+                </h1>
+
+                <div
+                    ref={lineTransition}
+                    className="bg-yellow-300 text-black absolute top-0 left-0 flex w-max"
+                >
+
+                    {/* First copy */}
+                    <div className="flex items-center gap-2">
+                        <h2 className="whitespace-nowrap text-[6vw] uppercase">
+                            POUR TOUT VOIR
+                        </h2>
+
+                        <img
+                            className="h-20 w-96 rounded-full"
+                            src="https://k72.ca/images/caseStudies/PJC/Thumbnails/PJC_SiteK72_Thumbnail_640x290.jpg?w=640&h=290&s=ac50a70feaaa2601b3aacad544c6045b"
+                            alt=""
+                        />
+
+                        <h2 className="whitespace-nowrap text-[6vw] uppercase">
+                            POUR TOUT VOIR
+                        </h2>
+
+                        <img
+                            className="h-20 w-96 rounded-full"
+                            src="https://k72.ca/images/blog/blogImg/50ff59cc0550df5b36543807a58db98c52e01a22274a317eafbfa5266941579b.png?w=640&h=290&s=4f8134f04fe18db7382b99cec63c95f5"
+                            alt=""
+                        />
+                    </div>
+
+                    {/* Duplicate copy */}
+                    <div className="flex items-center gap-4" aria-hidden="true">
+                        <h2 className="whitespace-nowrap text-[6vw] uppercase">
+                            POUR TOUT VOIR
+                        </h2>
+
+                        <img
+                            className="h-20 w-96 rounded-full"
+                            src="https://k72.ca/images/caseStudies/PJC/Thumbnails/PJC_SiteK72_Thumbnail_640x290.jpg?w=640&h=290&s=ac50a70feaaa2601b3aacad544c6045b"
+                            alt=""
+                        />
+
+                        <h2 className="whitespace-nowrap text-[6vw] uppercase">
+                            POUR TOUT VOIR
+                        </h2>
+
+                        <img
+                            className="h-20 w-96 rounded-full"
+                            src="https://k72.ca/images/blog/blogImg/50ff59cc0550df5b36543807a58db98c52e01a22274a317eafbfa5266941579b.png?w=640&h=290&s=4f8134f04fe18db7382b99cec63c95f5"
+                            alt=""
+                        />
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    )
+}
+
+export default FullScreenNav
