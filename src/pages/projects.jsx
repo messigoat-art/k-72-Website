@@ -100,7 +100,25 @@ const ProjectCardPair = ({ row }) => {
 const Projects = () => {
   const navigate = useNavigate()
   const pageRef = useRef(null)
+  const navTimeoutRef = useRef(null)
   const [montrealTime, setMontrealTime] = useState('')
+  const [activeNav, setActiveNav] = useState(null)
+
+  const handleNavClick = (key, path) => {
+    setActiveNav(key)
+    if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current)
+    if (path) {
+      navTimeoutRef.current = setTimeout(() => {
+        navigate(path)
+      }, 220)
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (navTimeoutRef.current) clearTimeout(navTimeoutRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     const updateTime = () => {
@@ -200,35 +218,59 @@ const Projects = () => {
           <div className="flex pointer-events-auto select-none">
             {/* Projets Button */}
             <div
-              onClick={() => navigate('/projects')}
-              className="project-btn group relative h-[3.5vw] 'min-h-9' w-[19.4vw] 'min-w-32.5' cursor-pointer overflow-hidden bg-black text-white font-bold uppercase flex items-end text-[1.2vw]"
+              onClick={() => handleNavClick('projects', null)}
+              className="project-btn group relative h-[3.5vw] min-h-9 w-[19.4vw] min-w-32.5 cursor-pointer overflow-hidden bg-black text-white font-bold uppercase flex items-end text-[1.2vw]"
             >
-              <div className="absolute inset-0 -top-full bg-[#D3FD50] transition-all duration-300 ease-in-out group-hover:top-0" />
-              <h2 className="relative z-10 pl-3 pb-1 transition-colors duration-200 group-hover:text-black">
+              <div
+                className={`absolute inset-x-0 top-0 bg-[#D3FD50] transition-all duration-200 ease-in-out group-hover:h-full group-active:h-full ${activeNav === 'projects' ? 'h-full' : 'h-0'
+                  }`}
+              />
+              <h2
+                className={`relative z-10 pl-3 pb-1 transition-colors duration-200 group-hover:text-black group-active:text-black ${activeNav === 'projects' ? 'text-black' : 'text-white'
+                  }`}
+              >
                 projets(17)
               </h2>
             </div>
 
             {/* Agence Button */}
             <div
-              onClick={() => navigate('/agence')}
-              className="hola agence-btn group relative h-[6vw] 'min-h-12' w-[30vw] 'min-w-[180px]' cursor-pointer overflow-hidden bg-black text-white font-bold uppercase flex items-end text-[1.3vw]"
+              onClick={() => handleNavClick('agence', '/agence')}
+              className="hola agence-btn group relative h-[6vw] min-h-12 w-[30vw] min-w-[180px] cursor-pointer overflow-hidden bg-black text-white font-bold uppercase flex items-end text-[1.3vw]"
             >
-              <div className="absolute inset-0 -top-full bg-[#D3FD50] transition-all duration-300 ease-in-out group-hover:top-0" />
-              <h2 className="relative z-10 pl-3 pb-1 transition-colors duration-200 group-hover:text-black">
+              <div
+                className={`absolute inset-x-0 top-0 bg-[#D3FD50] transition-all duration-200 ease-in-out group-hover:h-full group-active:h-full ${activeNav === 'agence' ? 'h-full' : 'h-0'
+                  }`}
+              />
+              <h2
+                className={`relative z-10 pl-3 pb-1 transition-colors duration-200 group-hover:text-black group-active:text-black ${activeNav === 'agence' ? 'text-black' : 'text-white'
+                  }`}
+              >
                 Agence
               </h2>
             </div>
 
             {/* Menu Button */}
             <div
-              onClick={() => navigate('/menu')}
-              className="menu-btn group relative h-[8.5vw] 'min-h-[60px]' w-[14.9vw] 'min-w-[100px]' cursor-pointer overflow-hidden bg-black text-white font-bold uppercase flex items-end text-[1.3vw]"
+              onClick={() => handleNavClick('menu', '/menu')}
+              className="menu-btn group relative h-[8.5vw] min-h-[60px] w-[14.9vw] min-w-[100px] cursor-pointer overflow-hidden bg-black text-white font-bold uppercase flex items-end text-[1.3vw]"
             >
-              <div className="absolute inset-0 -top-full bg-[#D3FD50] transition-all duration-300 ease-in-out group-hover:top-0" />
-              <div className="absolute top-4 right-5 w-8 'h-[2px]' bg-white transition-colors duration-200 group-hover:bg-black" />
-              <div className="absolute top-6 right-5 w-5 'h-[2px]' bg-white transition-colors duration-200 group-hover:bg-black" />
-              <h2 className="relative z-10 pl-3 pb-1 transition-colors duration-200 group-hover:text-black">
+              <div
+                className={`absolute inset-x-0 top-0 bg-[#D3FD50] transition-all duration-200 ease-in-out group-hover:h-full group-active:h-full ${activeNav === 'menu' ? 'h-full' : 'h-0'
+                  }`}
+              />
+              <div
+                className={`absolute top-4 right-5 w-8 h-[2px] transition-colors duration-200 group-hover:bg-black group-active:bg-black ${activeNav === 'menu' ? 'bg-black' : 'bg-white'
+                  }`}
+              />
+              <div
+                className={`absolute top-6 right-5 w-5 h-[2px] transition-colors duration-200 group-hover:bg-black group-active:bg-black ${activeNav === 'menu' ? 'bg-black' : 'bg-white'
+                  }`}
+              />
+              <h2
+                className={`relative z-10 pl-3 pb-1 transition-colors duration-200 group-hover:text-black group-active:text-black ${activeNav === 'menu' ? 'text-black' : 'text-white'
+                  }`}
+              >
                 Menu
               </h2>
             </div>
