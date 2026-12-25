@@ -5,7 +5,7 @@ import { BrowserRouter } from 'react-router-dom';
 import Stairs from './components/common/stair.jsx';
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <App />
     <Stairs />
   </BrowserRouter>

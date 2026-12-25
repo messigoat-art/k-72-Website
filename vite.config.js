@@ -6,5 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/k-72-website/',
   plugins: [react(),tailwindcss()],
 })
